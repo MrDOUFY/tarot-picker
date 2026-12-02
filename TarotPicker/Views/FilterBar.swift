@@ -16,6 +16,11 @@ struct FilterBar: View {
             .padding(.horizontal)
             .padding(.vertical, 8)
         }
+        // A horizontal ScrollView draws into the side safe areas. The wrapper keeps
+        // the safe-area frame, so clipping it keeps chips out from under the status
+        // icons and camera on screens with side insets (iPhone Duo outer screen).
+        .containerRelativeFrame(.horizontal)
+        .clipped()
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Filter")
     }
